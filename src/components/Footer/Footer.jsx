@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import {
   FaFacebookF,
   FaYoutube,
-  FaInstagram,
+  // FaInstagram,
   FaPhone,
   FaEnvelope,
   FaMapMarkerAlt,

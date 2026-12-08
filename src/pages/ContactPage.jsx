@@ -102,7 +102,7 @@ export default function ContactPage() {
                 </span>
                 <div>
                   <h4 className="font-bold text-slate-800 mb-1">Phone Numbers</h4>
-                  <p className="text-slate-600 font-bold">+2348168804973</p>
+                  <p className="text-slate-600 font-bold">+2348168804873</p>
                   <p className="text-slate-600 font-bold">+2348062862967</p>
                   <p className="text-slate-600 font-bold">+2349032598186</p>
                 </div>

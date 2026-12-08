@@ -14,6 +14,14 @@ export default function AdminGallery() {
   const toast = useToast();
   const confirm = useConfirm();
 
+  const [uploadProgress, setUploadProgress] = useState({
+    active: false,
+    current: 0,
+    total: 0,
+    percentage: 0,
+    fileName: "",
+  });
+
   const [albumForm, setAlbumForm] = useState({
     title: "",
     description: "",
@@ -66,29 +74,70 @@ export default function AdminGallery() {
   };
 
   const handlePhotoUpload = async (e) => {
-    const file = e.target.files[0];
-    if (!file || !selectedAlbum) return;
-
-    const form = new FormData();
-    form.append("image", file);
+    const files = Array.from(e.target.files || []);
+    if (files.length === 0 || !selectedAlbum) return;
 
     setUploading(true);
-    try {
-      const uploadRes = await api.post("/settings/upload", form, {
-        headers: { "Content-Type": "multipart/form-data" },
-      });
-      const imageUrl = uploadRes.data.data.imageUrl;
+    setUploadProgress({
+      active: true,
+      current: 0,
+      total: files.length,
+      percentage: 0,
+      fileName: files[0]?.name || "",
+    });
 
-      const albumRes = await api.post(`/gallery/albums/${selectedAlbum._id}/images`, { imageUrl });
-      setSelectedAlbum(albumRes.data.data);
-      toast.success("Photo added to album successfully!");
-      fetchAlbums();
-    } catch (err) {
-      console.error(err);
-      toast.error("Photo upload failed");
-    } finally {
-      setUploading(false);
+    let successCount = 0;
+    let failCount = 0;
+
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      const percentage = Math.round(((i + 1) / files.length) * 100);
+      setUploadProgress({
+        active: true,
+        current: i + 1,
+        total: files.length,
+        percentage,
+        fileName: file.name,
+      });
+
+      try {
+        const form = new FormData();
+        form.append("image", file);
+
+        const uploadRes = await api.post("/settings/upload", form, {
+          headers: { "Content-Type": "multipart/form-data" },
+        });
+        const imageUrl = uploadRes.data.data.imageUrl;
+
+        const albumRes = await api.post(`/gallery/albums/${selectedAlbum._id}/images`, { imageUrl });
+        setSelectedAlbum(albumRes.data.data);
+        successCount++;
+      } catch (err) {
+        console.error(`Failed to upload ${file.name}:`, err);
+        failCount++;
+      }
     }
+
+    setUploading(false);
+    setUploadProgress({
+      active: false,
+      current: files.length,
+      total: files.length,
+      percentage: 100,
+      fileName: "",
+    });
+
+    e.target.value = "";
+
+    if (failCount === 0) {
+      toast.success(`Successfully uploaded ${successCount} photo${successCount > 1 ? "s" : ""}!`);
+    } else if (successCount > 0) {
+      toast.success(`Uploaded ${successCount} photo${successCount > 1 ? "s" : ""}, ${failCount} failed.`);
+    } else {
+      toast.error("Failed to upload photos");
+    }
+
+    fetchAlbums();
   };
 
   const handleCreateAlbum = async (e) => {
@@ -196,11 +245,12 @@ export default function AdminGallery() {
             <FaPlus className="text-gold" /> CREATE NEW ALBUM
           </button>
         ) : (
-          <label className="cursor-pointer bg-maroon hover:bg-red-800 text-white font-bold text-xs uppercase tracking-widest px-6 py-4 rounded-xl flex items-center gap-2 border border-gold/15 transition shrink-0">
-            <FaUpload /> {uploading ? "Uploading..." : "ADD PHOTO TO ALBUM"}
+          <label className={`cursor-pointer bg-maroon hover:bg-red-800 text-white font-bold text-xs uppercase tracking-widest px-6 py-4 rounded-xl flex items-center gap-2 border border-gold/15 transition shrink-0 ${uploading ? 'opacity-60 pointer-events-none' : ''}`}>
+            <FaUpload /> {uploading ? `UPLOADING (${uploadProgress.current}/${uploadProgress.total})...` : "ADD PHOTOS TO ALBUM"}
             <input
               type="file"
               accept="image/*"
+              multiple
               onChange={handlePhotoUpload}
               className="hidden"
               disabled={uploading}
@@ -425,6 +475,48 @@ export default function AdminGallery() {
                 </button>
               </div>
             </form>
+          </motion.div>
+        </div>
+      )}
+
+      {/* Batch Upload Progress Modal */}
+      {uploadProgress.active && (
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-6 z-50">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-2xl space-y-6 text-center"
+          >
+            <div className="w-12 h-12 rounded-full bg-maroon/30 border border-gold/30 flex items-center justify-center mx-auto text-gold animate-bounce">
+              <FaUpload className="text-xl" />
+            </div>
+
+            <div>
+              <h3 className="font-black text-lg text-white uppercase tracking-wider">
+                UPLOADING PHOTOS ({uploadProgress.current} / {uploadProgress.total})
+              </h3>
+              <p className="text-slate-400 text-xs font-medium mt-1 truncate max-w-xs mx-auto">
+                {uploadProgress.fileName}
+              </p>
+            </div>
+
+            {/* Progress Bar Container */}
+            <div className="space-y-2">
+              <div className="w-full bg-slate-950 border border-slate-800 rounded-full h-3 overflow-hidden p-0.5">
+                <div
+                  className="bg-gradient-to-r from-maroon to-gold h-full rounded-full transition-all duration-300"
+                  style={{ width: `${uploadProgress.percentage}%` }}
+                />
+              </div>
+              <div className="flex justify-between items-center text-[11px] font-bold text-slate-400">
+                <span>Batch Uploading...</span>
+                <span className="text-gold">{uploadProgress.percentage}%</span>
+              </div>
+            </div>
+
+            <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
+              Please wait while photos are uploaded sequentially to R2...
+            </p>
           </motion.div>
         </div>
       )}
