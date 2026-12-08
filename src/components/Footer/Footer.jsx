@@ -114,6 +114,11 @@ const Footer = () => {
                   </Link>
                 </li>
                 <li>
+                  <Link to={ROUTES.BIBLE} className="hover:text-white transition">
+                    Read Bible
+                  </Link>
+                </li>
+                <li>
                   <Link to={ROUTES.GALLERY} className="hover:text-white transition">
                     Gallery
                   </Link>

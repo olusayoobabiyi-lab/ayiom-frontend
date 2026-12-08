@@ -15,6 +15,7 @@ const navItems = [
   { label: "EVENTS", to: ROUTES.EVENTS },
   { label: "CALENDAR", to: ROUTES.CALENDAR },
   { label: "SERMONS", to: ROUTES.SERMONS },
+  { label: "BIBLE", to: ROUTES.BIBLE },
   { label: "GALLERY", to: ROUTES.GALLERY },
   { label: "CONTACT", to: ROUTES.CONTACT },
 ];
@@ -87,7 +88,7 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden xl:flex items-center gap-7">
+            <nav className="hidden xl:flex items-center gap-5 2xl:gap-7">
               {navItems.map((item) => (
                 <Link
                   key={item.to}

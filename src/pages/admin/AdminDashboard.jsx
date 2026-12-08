@@ -10,6 +10,7 @@ import {
   FaChevronRight,
   FaUserPlus,
   FaHandshake,
+  FaBookOpen,
 } from "react-icons/fa";
 import api from "@/services/api";
 import { useToast } from "@/context/ToastContext";
@@ -252,6 +253,16 @@ export default function AdminDashboard() {
               >
                 <span className="flex items-center gap-2.5">
                   <FaImages className="text-gold" /> Upload Gallery Album
+                </span>
+                <FaPlus className="text-[10px] text-gold" />
+              </Link>
+
+              <Link
+                to="/admin/bible"
+                className="w-full flex items-center justify-between bg-slate-900 hover:bg-slate-850 text-white font-bold text-xs uppercase tracking-wider p-4 rounded-xl border border-slate-850 transition"
+              >
+                <span className="flex items-center gap-2.5">
+                  <FaBookOpen className="text-gold" /> Manage Bible Versions
                 </span>
                 <FaPlus className="text-[10px] text-gold" />
               </Link>

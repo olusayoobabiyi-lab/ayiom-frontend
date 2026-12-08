@@ -15,6 +15,7 @@ import {
   FaMoon,
   FaUserCog,
   FaHistory,
+  FaBookOpen,
 } from "react-icons/fa";
 import { useState, useEffect } from "react";
 import { useAuth } from "@/context/AuthContext";
@@ -76,6 +77,7 @@ export default function AdminLayout() {
     { label: "Events Manager", path: ROUTES.ADMIN_EVENTS, icon: <FaCalendarAlt /> },
     { label: "Sermons (YouTube)", path: ROUTES.ADMIN_SERMONS, icon: <FaVideo /> },
     { label: "Gallery Albums", path: ROUTES.ADMIN_GALLERY, icon: <FaImages /> },
+    { label: "Bible Manager", path: ROUTES.ADMIN_BIBLE, icon: <FaBookOpen /> },
     { label: "Inbox & Inquiries", path: ROUTES.ADMIN_INQUIRIES, icon: <FaInbox /> },
     {
       label: "Admin Settings",

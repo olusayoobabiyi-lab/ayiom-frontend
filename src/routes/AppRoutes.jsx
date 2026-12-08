@@ -13,6 +13,7 @@ import SermonsPage from "@/pages/SermonsPage";
 import SermonDetailPage from "@/pages/SermonDetailPage";
 import GalleryPage from "@/pages/GalleryPage";
 import GalleryAlbumPage from "@/pages/GalleryAlbumPage";
+import BiblePage from "@/pages/BiblePage";
 import ContactPage from "@/pages/ContactPage";
 import RegisterPage from "@/pages/RegisterPage";
 import GivePage from "@/pages/GivePage";
@@ -31,6 +32,7 @@ import AdminGallery from "@/pages/admin/AdminGallery";
 import AdminInquiries from "@/pages/admin/AdminInquiries";
 import AdminSettings from "@/pages/admin/AdminSettings";
 import AdminActivityLog from "@/pages/admin/AdminActivityLog";
+import AdminBible from "@/pages/admin/AdminBible";
 
 const AppRoutes = () => {
   return (
@@ -50,6 +52,7 @@ const AppRoutes = () => {
           <Route path={ROUTES.SERMON_DETAIL} element={<SermonDetailPage />} />
           <Route path={ROUTES.GALLERY} element={<GalleryPage />} />
           <Route path={ROUTES.GALLERY_ALBUM} element={<GalleryAlbumPage />} />
+          <Route path={ROUTES.BIBLE} element={<BiblePage />} />
           <Route path={ROUTES.CONTACT} element={<ContactPage />} />
           <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
           <Route path={ROUTES.GIVE} element={<GivePage />} />
@@ -69,6 +72,7 @@ const AppRoutes = () => {
           <Route path={ROUTES.ADMIN_INQUIRIES} element={<AdminInquiries />} />
           <Route path={ROUTES.ADMIN_SETTINGS} element={<AdminSettings />} />
           <Route path={ROUTES.ADMIN_ACTIVITY_LOG} element={<AdminActivityLog />} />
+          <Route path={ROUTES.ADMIN_BIBLE} element={<AdminBible />} />
         </Route>
       </Routes>
     </>

@@ -9,6 +9,7 @@ export const ROUTES = {
   CALENDAR: "/calendar",
   GALLERY: "/gallery",
   GALLERY_ALBUM: "/gallery/:id",
+  BIBLE: "/bible",
   SERMONS: "/sermons",
   SERMON_DETAIL: "/sermons/:id",
   CONTACT: "/contact",
@@ -27,6 +28,7 @@ export const ROUTES = {
   ADMIN_INQUIRIES: "/admin/inquiries",
   ADMIN_SETTINGS: "/admin/settings",
   ADMIN_ACTIVITY_LOG: "/admin/activity-log",
+  ADMIN_BIBLE: "/admin/bible",
 
   NOT_FOUND: "*",
 };

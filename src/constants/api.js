@@ -11,4 +11,5 @@ export const API_ENDPOINTS = {
   REGISTRATIONS: "/registrations",
   CONTACT: "/contact",
   SETTINGS: "/settings",
+  BIBLE: "/bible",
 };
